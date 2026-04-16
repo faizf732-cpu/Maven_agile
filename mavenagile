@@ -1,0 +1,67 @@
+import java.util.Scanner;
+import java.util.ArrayList;
+
+class Book {
+    String title;
+    Book(String title) { this.title = title; }
+}
+
+class User {
+    String name, id;
+    ArrayList<Book> issuedBooks = new ArrayList<>();
+    int daysBorrowed;
+    double fine;
+
+    User(String name, String id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    void calculateFine(int allowedDays, double finePerDay) {
+        if (daysBorrowed > allowedDays) {
+            this.fine = (daysBorrowed - allowedDays) * finePerDay;
+        } else {
+            this.fine = 0;
+        }
+    }
+
+    void displayStatus() {
+        System.out.println("\n--- User Borrowing Status ---");
+        System.out.println("User Name: " + name);
+        System.out.println("User ID: " + id);
+        System.out.println("Books Issued: ");
+        for (Book b : issuedBooks) System.out.println("- " + b.title);
+        System.out.println("Days Borrowed: " + daysBorrowed);
+        System.out.println("Total Fine: $" + fine);
+    }
+}
+
+public class LibrarySystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        final int ALLOWED_DAYS = 7;
+        final double FINE_RATE = 2.0;
+
+        System.out.print("Enter User Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter User ID: ");
+        String id = sc.nextLine();
+        User user = new User(name, id);
+
+        System.out.print("How many books are being issued? ");
+        int count = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        for (int i = 0; i < count; i++) {
+            System.out.print("Enter title for book " + (i + 1) + ": ");
+            user.issuedBooks.add(new Book(sc.nextLine()));
+        }
+
+        System.out.print("Enter number of days borrowed: ");
+        user.daysBorrowed = sc.nextInt();
+
+        user.calculateFine(ALLOWED_DAYS, FINE_RATE);
+        user.displayStatus();
+        sc.close();
+    }
+}
